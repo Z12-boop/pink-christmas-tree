@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="70%">
+      <stop offset="0" stop-color="#321026"/>
+      <stop offset="1" stop-color="#08030c"/>
+    </radialGradient>
+    <linearGradient id="tree" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff3fa"/>
+      <stop offset=".45" stop-color="#ff9ac7"/>
+      <stop offset="1" stop-color="#d9b4ff"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="1.6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
+  <g filter="url(#glow)" fill="url(#tree)">
+    <path d="M32 9 24 23h4l-7 12h5l-7 12h26l-7-12h5l-7-12h4z" opacity=".9"/>
+    <path d="M32 5.5c2.6-3.2 7.5-1.6 7.2 2.4-.2 3-4.4 5.2-7.2 7.2-2.8-2-7-4.2-7.2-7.2-.3-4 4.6-5.6 7.2-2.4z" fill="#ffc1dc"/>
+  </g>
+  <circle cx="15" cy="15" r="1" fill="#fff"/>
+  <circle cx="49" cy="21" r=".8" fill="#ffd7e8"/>
+  <circle cx="43" cy="48" r=".7" fill="#d9b4ff"/>
+</svg>

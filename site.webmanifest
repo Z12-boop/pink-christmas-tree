@@ -1,0 +1,23 @@
+{
+  "name": "Pink Christmas Tree",
+  "short_name": "Pink Xmas",
+  "description": "A little wish, made of light.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#07030d",
+  "theme_color": "#07030d",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

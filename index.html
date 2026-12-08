@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#07030d" />
+  <meta name="color-scheme" content="dark" />
+  <title>Pink Christmas Tree｜粉色粒子圣诞树</title>
+  <meta name="description" content="一棵由数万颗粉色粒子点亮的圣诞树。愿所有美好如期而至，愿新的一年充满温暖与希望。" />
+  <meta name="author" content="Pink Christmas Tree" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Pink Christmas Tree" />
+  <meta property="og:title" content="Pink Christmas Tree｜粉色粒子圣诞树" />
+  <meta property="og:description" content="Merry Christmas ✨ 愿所有美好如期而至。" />
+  <meta property="og:url" content="https://z12-boop.github.io/pink-christmas-tree/" />
+  <meta property="og:image" content="https://z12-boop.github.io/pink-christmas-tree/assets/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Pink Christmas Tree" />
+  <meta name="twitter:description" content="A little wish, made of light." />
+  <meta name="twitter:image" content="https://z12-boop.github.io/pink-christmas-tree/assets/og-cover.png" />
+  <link rel="canonical" href="https://z12-boop.github.io/pink-christmas-tree/" />
+
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+  <link rel="manifest" href="./site.webmanifest" />
+  <link rel="preload" href="./fonts/great-vibes-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./fonts/cormorant-300.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./fonts/noto-serif-sc-subset.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="modulepreload" href="./js/main.js" />
+  <link rel="modulepreload" href="./js/christmas-tree.js" />
+  <link rel="modulepreload" href="./js/starfield.js" />
+  <link rel="modulepreload" href="./js/shaders.js" />
+  <link rel="modulepreload" href="./vendor/three.module.js" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js",
+        "three/addons/": "./vendor/addons/"
+      }
+    }
+  </script>
+  <script src="./vendor/qrcode-generator.js" defer></script>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true">
+    <div class="backdrop__aurora backdrop__aurora--rose"></div>
+    <div class="backdrop__aurora backdrop__aurora--violet"></div>
+  </div>
+
+  <div id="app" class="app" data-stage="loading">
+    <canvas id="webgl" class="webgl" aria-label="粉色粒子圣诞树动画"></canvas>
+    <canvas id="spark-canvas" class="spark-canvas" aria-hidden="true"></canvas>
+
+    <div class="grain" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+
+    <div class="frame" aria-hidden="true">
+      <i class="frame__corner frame__corner--tl"></i>
+      <i class="frame__corner frame__corner--tr"></i>
+      <i class="frame__corner frame__corner--bl"></i>
+      <i class="frame__corner frame__corner--br"></i>
+    </div>
+
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Pink Christmas Tree 首页">
+        <span class="brand__star" aria-hidden="true">✦</span>
+        <span class="brand__text">
+          <strong>Pink Christmas Tree</strong>
+          <small>a little wish, made of light</small>
+        </span>
+      </a>
+      <p class="topbar__meta">
+        <span>25 · 12 · 2026</span>
+        <span class="topbar__dot" aria-hidden="true"></span>
+        <span>Under the stars</span>
+      </p>
+    </header>
+
+    <p class="side-note side-note--left" aria-hidden="true">
+      <span>SOFTLY FALLS THE LIGHT</span>
+      <i></i>
+      <span>44,000 PARTICLES</span>
+    </p>
+    <p class="side-note side-note--right" aria-hidden="true">
+      <span>MERRY &amp; BRIGHT</span>
+      <i></i>
+      <span>WINTER 2026</span>
+    </p>
+
+    <main class="stage">
+      <section class="wish" aria-label="圣诞祝福">
+        <p class="wish__eyebrow"><span>To you, with all my heart</span></p>
+
+        <h1 class="wish__title">
+          <span class="wish__script">Merry</span>
+          <span class="wish__script wish__script--second">Christmas</span>
+        </h1>
+
+        <div class="wish__ornament" aria-hidden="true">
+          <span></span><i>✦</i><span></span>
+        </div>
+
+        <h2 class="wish__cn">圣诞快乐 <span class="wish__spark" aria-hidden="true">✨</span></h2>
+        <p class="wish__poem">
+          愿所有美好如期而至，<br />
+          愿每一个平凡的日子都有惊喜，<br />
+          愿新的一年充满温暖与希望。
+        </p>
+
+        <p class="wish__signature">
+          <span>Christmas 2026</span>
+          <span class="wish__signature-star" aria-hidden="true">✦</span>
+          <span>with love, under the stars</span>
+        </p>
+      </section>
+    </main>
+
+    <div class="interaction-hint" id="interaction-hint">
+      <span class="interaction-hint__star" aria-hidden="true">✦</span>
+      <span>轻触树身，散落一树星光</span>
+    </div>
+
+    <nav class="controls" aria-label="页面控制">
+      <button class="control" id="music-toggle" type="button" aria-pressed="false" aria-label="开启背景音乐" data-tooltip="开启音乐">
+        <span class="control__icon control__icon--note" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M9 18.2V6.6l9-2v10.6" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+            <ellipse cx="6.4" cy="18.2" rx="2.7" ry="2.1" stroke="currentColor" stroke-width="1.35"/>
+            <ellipse cx="15.4" cy="15.2" rx="2.7" ry="2.1" stroke="currentColor" stroke-width="1.35"/>
+          </svg>
+        </span>
+        <span class="control__equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="control__ring" aria-hidden="true"></span>
+      </button>
+
+      <button class="control" id="replay" type="button" aria-label="重新播放动画" data-tooltip="重新播放">
+        <span class="control__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M19.4 8.3A8 8 0 1 0 20 15" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+            <path d="M20 4.5v4.3h-4.3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12 8.3v4.2l2.7 1.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".65"/>
+          </svg>
+        </span>
+        <span class="control__ring" aria-hidden="true"></span>
+      </button>
+
+      <button class="control" id="share" type="button" aria-label="分享二维码" data-tooltip="分享 / 二维码">
+        <span class="control__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <rect x="3.5" y="3.5" width="6.2" height="6.2" rx="1.2" stroke="currentColor" stroke-width="1.35"/>
+            <rect x="14.3" y="3.5" width="6.2" height="6.2" rx="1.2" stroke="currentColor" stroke-width="1.35"/>
+            <rect x="3.5" y="14.3" width="6.2" height="6.2" rx="1.2" stroke="currentColor" stroke-width="1.35"/>
+            <path d="M14.5 14.5h2.6v2.6h-2.6zM18.8 14.5h1.7v1.7h-1.7zM14.5 18.9h1.7v1.7h-1.7zM18.2 18.2h2.3v2.3h-2.3z" fill="currentColor" opacity=".9"/>
+          </svg>
+        </span>
+        <span class="control__ring" aria-hidden="true"></span>
+      </button>
+    </nav>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <div class="loading-screen" role="status" aria-live="polite">
+      <div class="loading__halo" aria-hidden="true"></div>
+      <div class="loading__mark" aria-hidden="true">
+        <span class="loading__orbit loading__orbit--one"></span>
+        <span class="loading__orbit loading__orbit--two"></span>
+        <span class="loading__star">✦</span>
+      </div>
+      <p class="loading__brand">Pink Christmas Tree</p>
+      <p class="loading__title">Merry Christmas</p>
+      <p class="loading__sub">正在点亮圣诞树…</p>
+      <div class="loading__bar" aria-hidden="true"><span></span></div>
+      <p class="loading__pct">00%</p>
+      <p class="loading__note">A LITTLE WISH, MADE OF LIGHT</p>
+    </div>
+
+    <div class="qr-modal" id="qr-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="qr-title">
+      <div class="qr-card">
+        <button class="qr-card__close" id="qr-close" type="button" aria-label="关闭二维码">
+          <span aria-hidden="true"></span><span aria-hidden="true"></span>
+        </button>
+        <p class="qr-card__eyebrow">Scan to enter the forest</p>
+        <h2 class="qr-card__title" id="qr-title">把一棵发光的树<br />送给你想念的人</h2>
+        <div class="qr-card__canvas">
+          <canvas id="qr-canvas" width="1024" height="1024" aria-label="Pink Christmas Tree 二维码"></canvas>
+        </div>
+        <p class="qr-card__url" id="qr-url"></p>
+        <div class="qr-card__actions">
+          <button class="button button--primary" id="qr-download" type="button">下载二维码 PNG</button>
+          <button class="button button--ghost" id="qr-copy" type="button">复制链接</button>
+        </div>
+        <p class="qr-card__note">手机相机或微信「扫一扫」即可打开</p>
+      </div>
+    </div>
+
+    <noscript>
+      <div class="noscript">
+        <p>这是一棵由 JavaScript 与 WebGL 点亮的圣诞树。</p>
+        <p>请启用 JavaScript 后刷新页面。</p>
+      </div>
+    </noscript>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
